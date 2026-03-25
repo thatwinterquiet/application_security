@@ -1,0 +1,26 @@
+rules:
+  - id: api_key_search
+    languages:
+      [python]
+    severity: HIGH
+    message: An API Key entry was detected.
+    mode: taint
+    pattern-sources:
+      - pattern: |
+          "..."
+    pattern-sinks:
+      - patterns:
+        - pattern-either:
+          - pattern: $TOKEN="$VALUE"
+          - pattern: $W(...,$TOKEN="$VALUE",...)
+        - metavariable-regex:
+            metavariable: $TOKEN
+            regex: (?i)(^access_key$|^api_key$|^key$|^secret$|^token$|.*_key$|.*_secret$|.*_token$)
+        - metavariable-pattern:
+            metavariable: $VALUE
+            language: generic
+            patterns:
+              - pattern-regex: '^[A-Za-z0-9/+=!@$%^()\-_~*&]{8,}$'
+        - metavariable-analysis:
+            metavariable: $VALUE
+            analyzer: entropy
