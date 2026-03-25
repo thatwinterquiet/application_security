@@ -1,0 +1,1 @@
+The purpose of this repository is to learn how to use various application security tools such as semgrep and CodeQL.

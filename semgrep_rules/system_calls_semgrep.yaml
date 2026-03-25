@@ -1,0 +1,14 @@
+rules:
+  - id: os_system_call
+    languages: [python]
+    severity: MEDIUM
+    message: Caught os.system() call
+    pattern-either:
+      - pattern: os.system(...)
+
+  - id: sub_process_call
+    languages: [python]
+    severity: MEDIUM
+    message: Caught subprocess.call() call
+    pattern-either:
+      - pattern: subprocess.call(...)
